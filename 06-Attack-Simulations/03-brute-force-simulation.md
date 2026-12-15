@@ -140,4 +140,51 @@ The three Hydra-generated attempts were individually visible in the Wazuh Dashbo
 
 ### 5.3 Detection Assessment
 
-The investigation
+The investigation established the following:
+
+1. Kali successfully executed three controlled SMB authentication attempts.
+2. Windows generated three corresponding Event ID 4625 records.
+3. Wazuh received the failed-logon events.
+4. Wazuh generated individual failed-login alerts using Rule ID 60122, Level 5.
+
+However, this exercise did not establish that Wazuh generated a dedicated brute-force correlation alert.
+
+Individual failed-login alerts demonstrate failed authentication detection, but they should not be interpreted as proof of automated brute-force pattern detection.
+
+## 6. Conclusion
+
+The controlled SMB password-guessing simulation was successfully executed using Hydra 9.7 and its SMB2 module.
+
+All three authentication attempts failed as intended and were recorded by Windows Security auditing under Event ID 4625.
+
+Wazuh successfully collected the corresponding endpoint events and generated individual alerts under Rule ID 60122, Level 5.
+
+This exercise demonstrated the importance of endpoint authentication auditing and SIEM visibility when investigating repeated failed network logons.
+
+Although individual failed-login detection was verified, dedicated brute-force correlation detection was not confirmed during this exercise.
+
+## 7. Lessons Learned
+
+- Hydra's SMB2 module was required for compatibility testing with the Windows SMB configuration.
+- Windows Event ID 4625 provides useful authentication failure evidence.
+- Logon Type 3 identifies network logon activity.
+- NTLM authentication details help investigate SMB authentication attempts.
+- Wazuh provides centralized visibility into endpoint authentication failures.
+- Individual failed-login alerts and brute-force correlation alerts represent different detection capabilities.
+- Dedicated test accounts and controlled password lists help reduce risk during security testing.
+
+## 8. Evidence
+
+The following screenshots document the simulation and investigation:
+
+| Evidence | Screenshot filename |
+|---|---|
+| Account lockout policy | AS03-01-windows-account-lockout-policy.png |
+| Test account verification | AS03-02-test-account-verification.png |
+| Kali-Windows connectivity | AS03-03-kali-windows-connectivity.png |
+| Hydra execution | AS03-04-hydra-brute-force-execution.png |
+| Windows failed-logon events | AS03-05-windows-failed-logon-events.png |
+| Windows event details | AS03-06-windows-event-details.png |
+| Wazuh detection investigation | AS03-07-wazuh-detection-investigation.png |
+
+All evidence screenshots are stored in the `08-Screenshots/` directory.
