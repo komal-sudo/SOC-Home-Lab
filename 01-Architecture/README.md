@@ -26,7 +26,4 @@ This diagram documents the SOC investigation and response lifecycle from alert t
 
 ![Incident Response Workflow](incident-response-workflow.png)
 
-## Supporting Documentation
 
-- [Lab Inventory](lab-inventory.md)
-- [Communication Matrix](communication-matrix.md)
